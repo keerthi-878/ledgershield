@@ -1,0 +1,17 @@
+services:
+  api:
+    build: ./backend
+    ports: ["8081:8081"]
+    environment:
+      PORT: 8081
+      SPRING_DATASOURCE_URL: jdbc:h2:file:/data/ledgershield
+    volumes: ["ledger_data:/data"]
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8081
+    ports: ["8082:80"]
+    depends_on: [api]
+volumes:
+  ledger_data:
